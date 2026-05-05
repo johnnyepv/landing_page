@@ -1,17 +1,18 @@
-document.getElementById("contactForm").addEventListener("submit", async (e) => {
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
+  const form = e.target;
+
   const data = {
-    nombre: document.getElementById("nombre").value,
-    email: document.getElementById("email").value,
-    mensaje: document.getElementById("mensaje").value
+    nombre: form.elements["nombre"].value,
+    email: form.elements["email"].value,
+    mensaje: form.elements["mensaje"].value
   };
 
-  // Detecta si estás en localhost o en producción
   const isLocalhost = window.location.hostname === "localhost";
   const backendURL = isLocalhost
-    ? "http://localhost:4000/api/contact" // desarrollo
-    : "https://landing-page-dh6h.onrender.com/api/contact"; // producción en Render
+    ? "http://localhost:4000/api/contact"
+    : "https://landing-page-dh6h.onrender.com/api/contact";
 
   try {
     const response = await fetch(backendURL, {
