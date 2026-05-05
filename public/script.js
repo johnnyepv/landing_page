@@ -1,26 +1,29 @@
-document.getElementById("contactForm").addEventListener("submit", async function(e) {
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const form = e.target;
-
   const data = {
-    nombre: form.elements["nombre"].value,
-    email: form.elements["email"].value,
-    mensaje: form.elements["mensaje"].value
+    nombre: document.getElementById("nombre").value,
+    email: document.getElementById("email").value,
+    mensaje: document.getElementById("mensaje").value
   };
 
+  // Detecta si estás en localhost o en producción
+  const isLocalhost = window.location.hostname === "localhost";
+  const backendURL = isLocalhost
+    ? "http://localhost:4000/api/contact" // desarrollo
+    : "https://landing-page-dh6h.onrender.com/api/contact"; // producción en Render
+
   try {
-    const response = await fetch("https://landing-page-dh6h.onrender.com/api/contact", {
+    const response = await fetch(backendURL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
     });
 
     const result = await response.json();
-    alert(result.mensaje);
-    form.reset();
+    alert(result.mensaje || "Error al enviar el contacto");
   } catch (error) {
-    alert("Error al enviar el formulario");
-    console.error(error);
+    console.error("❌ Error:", error);
+    alert("No se pudo enviar el formulario");
   }
 });
