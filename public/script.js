@@ -4,13 +4,13 @@ document.getElementById("contactForm").addEventListener("submit", async function
   const form = e.target;
 
   const data = {
-    nombre: form.querySelector('[name="nombre"]').value,
-    email: form.querySelector('[name="email"]').value,
-    mensaje: form.querySelector('[name="mensaje"]').value
+    nombre: form.elements["nombre"].value,
+    email: form.elements["email"].value,
+    mensaje: form.elements["mensaje"].value
   };
 
   try {
-    const response = await fetch("http://localhost:4000/api/contact", {
+    const response = await fetch("https://landing-page-dh6h.onrender.com/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
@@ -21,6 +21,6 @@ document.getElementById("contactForm").addEventListener("submit", async function
     form.reset();
   } catch (error) {
     alert("Error al enviar el formulario");
+    console.error(error);
   }
 });
-
